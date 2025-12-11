@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if todo %}Edit{% else %}Create{% endif %} Todo</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input name="title" class="form-control" value="{{ todo.title if todo else '' }}" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea name="description" class="form-control">{{ todo.description if todo else '' }}</textarea>
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" name="done" id="done" class="form-check-input" {% if todo and todo.done %}checked{% endif %} />
+    <label for="done" class="form-check-label">Done</label>
+  </div>
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+{% endblock %}

@@ -1,0 +1,8 @@
+Flask>=2.2
+Flask-Login>=0.6
+Flask-WTF>=1.1
+Flask-SQLAlchemy>=2.5
+gunicorn
+pytest
+python-dotenv
+Werkzeug>=2.0

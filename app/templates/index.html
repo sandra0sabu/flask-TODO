@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Your Todos</h1>
+<a class="btn btn-success mb-3" href="/create">New Todo</a>
+<ul class="list-group">
+  {% for todo in todos %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{% if todo.done %}<s>{{ todo.title }}</s>{% else %}{{ todo.title }}{% endif %}</strong>
+        <div>{{ todo.description }}</div>
+      </div>
+      <div>
+        <a class="btn btn-sm btn-outline-primary" href="/{{ todo.id }}/edit">Edit</a>
+        <form method="post" action="/{{ todo.id }}/delete" style="display:inline">
+          <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </li>
+  {% else %}
+    <li class="list-group-item">No todos yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
