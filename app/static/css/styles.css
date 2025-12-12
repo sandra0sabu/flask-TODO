@@ -1,0 +1,118 @@
+/* ----------------------
+   THEME VARIABLES
+----------------------- */
+:root {
+    --bg-color: #f6f8fa;
+    --text-color: #111827;
+    --card-bg: #ffffff;
+    --nav-bg: linear-gradient(90deg, #1f2937 0%, #111827 100%);
+    --btn-fab-bg: #3b82f6;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --text-color: #e2e8f0;
+    --card-bg: #1e293b;
+    --nav-bg: linear-gradient(90deg, #111827 0%, #0f172a 100%);
+    --btn-fab-bg: #2563eb;
+}
+
+/* Apply theme */
+body.bg-soft {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.card,
+.todo-card {
+    background: var(--card-bg);
+}
+
+.nav-modern {
+    background: var(--nav-bg) !important;
+}
+
+.btn-fab {
+    background: var(--btn-fab-bg) !important;
+}
+
+
+/* Soft background */
+.bg-soft { background: #f6f8fa; min-height: 100vh; }
+
+/* Navbar */
+.nav-modern {
+  background: linear-gradient(90deg, #1f2937 0%, #111827 100%);
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.12);
+  color: #fff;
+}
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg,#ff6b6b,#ff3d71);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.brand-title { font-weight: 600; color: #fff; }
+
+/* Card look for todos */
+.todo-card {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.todo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(17,24,39,0.08);
+}
+
+/* Floating action button */
+.btn-fab {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  padding: 0;
+  z-index: 1100;
+  box-shadow: 0 8px 24px rgba(16,24,40,0.16);
+  display: inline-flex;
+  color: #fff;
+}
+
+/* Form inputs */
+.form-control {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Make small touches */
+.card-title { font-size: 1.05rem; }
+.navbar .btn-outline-light { border-color: rgba(255,255,255,0.12); }
+
+/* Responsive spacing */
+@media (max-width: 576px) {
+  .brand-title { display: none; }
+  .btn-fab { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+}
+/* Home / landing styles */
+.hero { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.hero .display-5 { color: var(--text-color); }
+.mockup-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+  border-radius: 12px;
+}
+.mock-todo {
+  background: rgba(245,247,250,0.9);
+  box-shadow: 0 2px 8px rgba(17,24,39,0.04);
+}
+.features .card { background: var(--card-bg); }
+@media (max-width: 576px) {
+  .mockup-card { margin-top: 1rem; }
+}

@@ -3,13 +3,21 @@ from flask_login import login_required, current_user
 from . import db
 from .models import Todo
 
+# Correct Blueprint line
 todos_bp = Blueprint('todos', __name__, url_prefix='/')
 
 @todos_bp.route('/')
-@login_required
 def index():
-    todos = Todo.query.filter_by(user_id=current_user.id).all()
-    return render_template('index.html', todos=todos)
+    """
+    If user is logged in -> show their todos (index.html).
+    If not logged in -> show public home/landing page (home.html).
+    """
+    if current_user.is_authenticated:
+        todos = Todo.query.filter_by(user_id=current_user.id).all()
+        return render_template('index.html', todos=todos)
+    # not authenticated -> show landing page
+    return render_template('home.html')
+
 
 @todos_bp.route('/create', methods=['GET', 'POST'])
 @login_required
@@ -26,6 +34,7 @@ def create():
         return redirect(url_for('todos.index'))
     return render_template('todo_form.html')
 
+
 @todos_bp.route('/<int:id>/edit', methods=['GET', 'POST'])
 @login_required
 def edit(id):
@@ -40,6 +49,7 @@ def edit(id):
         db.session.commit()
         return redirect(url_for('todos.index'))
     return render_template('todo_form.html', todo=todo)
+
 
 @todos_bp.route('/<int:id>/delete', methods=['POST'])
 @login_required

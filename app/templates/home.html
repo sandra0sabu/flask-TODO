@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <h1 class="display-5 fw-bold">Get things with TODO</h1>
+        <p class="lead text-muted mb-4">
+          Manage tasks quickly with a clean card-based interface, dark mode and effortless syncing. Sign up for free and start organizing your day.
+        </p>
+
+        <div class="d-flex gap-2">
+          <a href="/register" class="btn btn-primary btn-lg">Get Started — It's Free</a>
+          <a href="/login" class="btn btn-outline-secondary btn-lg">Sign In</a>
+        </div>
+
+        <div class="mt-4 text-muted small">
+         Track your Progress!
+        </div>
+      </div>
+
+      <div class="col-md-5">
+        <div class="mockup-card p-4 shadow-sm rounded">
+          <h5 class="mb-3">Today</h5>
+
+          <div class="d-flex flex-column gap-3">
+            <div class="mock-todo p-3 rounded">
+              <div class="d-flex justify-content-between">
+                <strong>Finish portfolio README</strong>
+                <span class="badge bg-secondary">Open</span>
+              </div>
+              <div class="text-muted small mt-1">Add demo GIF and deploy link</div>
+            </div>
+
+            <div class="mock-todo p-3 rounded">
+              <div class="d-flex justify-content-between">
+                <strong>Practice Python exercises</strong>
+                <span class="badge bg-success">Done</span>
+              </div>
+              <div class="text-muted small mt-1">30 minutes: functions & OOP</div>
+            </div>
+
+            <div class="mock-todo p-3 rounded text-center text-muted">
+              Your tasks will appear here when you sign up →
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

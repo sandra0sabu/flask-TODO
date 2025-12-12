@@ -33,11 +33,12 @@ def login():
         flash('Invalid credentials')
     return render_template('login.html')
 
-@auth_bp.route('/logout')
+@auth_bp.route('/logout', methods=['POST'])
 @login_required
 def logout():
     logout_user()
-    return redirect(url_for('auth.login'))
+    flash("You have been logged out.")
+    return redirect(url_for('todos.index'))
 
 @login_manager.user_loader
 def load_user(user_id):
